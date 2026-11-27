@@ -1,0 +1,11 @@
+{
+  "schema": "mathesis.materials.v1",
+  "work": "prefix-reversal-triple-count",
+  "version": 2,
+  "repository_url": "https://github.com/mathesis-papers/prefix-reversal-triple-count",
+  "site_url": "https://papers.trureturing.org/prefix-reversal-triple-count/",
+  "doi": null,
+  "reading": {},
+  "slides": [],
+  "visualizations": []
+}

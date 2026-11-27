@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "checks_passed",
+  "arithmetic": "exact integers and rational numbers",
+  "constants": {
+    "primes": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19
+    ],
+    "modulus": 19399380,
+    "admissible_residue_pairs": 115579079884800,
+    "coefficient": "1146617856/14933966047",
+    "deficit_from_one_thirteenth": "2148763/14933966047"
+  },
+  "groups": {
+    "degree_range": [
+      4,
+      8
+    ],
+    "pairs_tested": 35,
+    "generating_pairs": 20,
+    "rows": [
+      {
+        "degree": 4,
+        "f": 1,
+        "subgroup_orders": [
+          {
+            "m": 3,
+            "k": 2,
+            "order": 24
+          }
+        ]
+      },
+      {
+        "degree": 5,
+        "f": 3,
+        "subgroup_orders": [
+          {
+            "m": 3,
+            "k": 2,
+            "order": 120
+          },
+          {
+            "m": 4,
+            "k": 2,
+            "order": 120
+          },
+          {
+            "m": 4,
+            "k": 3,
+            "order": 120
+          }
+        ]
+      },
+      {
+        "degree": 6,
+        "f": 3,
+        "subgroup_orders": [
+          {
+            "m": 3,
+            "k": 2,
+            "order": 72
+          },
+          {
+            "m": 4,
+            "k": 2,
+            "order": 48
+          },
+          {
+            "m": 4,
+            "k": 3,
+            "order": 720
+          },
+          {
+            "m": 5,
+            "k": 2,
+            "order": 720
+          },
+          {
+            "m": 5,
+            "k": 3,
+            "order": 72
+          },
+          {
+            "m": 5,
+            "k": 4,
+            "order": 720
+          }
+        ]
+      },
+      {
+        "degree": 7,
+        "f": 8,
+        "subgroup_orders": [
+          {
+            "m": 3,
+            "k": 2,
+            "order": 72
+          },
+          {
+            "m": 4,
+            "k": 2,
+            "order": 5040
+          },
+          {
+            "m": 4,
+            "k": 3,
+            "order": 5040
+          },
+          {
+            "m": 5,
+            "k": 2,
+            "order": 5040
+          },
+          {
+            "m": 5,
+            "k": 3,
+            "order": 144
+          },
+          {
+            "m": 5,
+            "k": 4,
+            "order": 5040
+          },
+          {
+            "m": 6,
+            "k": 2,
+            "order": 5040
+          },
+          {
+            "m": 6,
+            "k": 3,
+            "order": 5040
+          },
+          {
+            "m": 6,
+            "k": 4,
+            "order": 5040
+          },
+          {
+            "m": 6,
+            "k": 5,
+            "order": 5040
+          }
+        ]
+      },
+      {
+        "degree": 8,
+        "f": 5,
+        "subgroup_orders": [
+          {
+            "m": 3,
+            "k": 2,
+            "order": 72
+          },
+          {
+            "m": 4,
+            "k": 2,
+            "order": 128
+          },
+          {
+            "m": 4,
+            "k": 3,
+            "order": 128
+          },
+          {
+            "m": 5,
+            "k": 2,
+            "order": 96
+          },
+          {
+            "m": 5,
+            "k": 3,
+            "order": 1152
+          },
+          {
+            "m": 5,
+            "k": 4,
+            "order": 20160
+          },
+          {
+            "m": 6,
+            "k": 2,
+            "order": 128
+          },
+          {
+            "m": 6,
+            "k": 3,
+            "order": 40320
+          },
+          {
+            "m": 6,
+            "k": 4,
+            "order": 384
+          },
+          {
+            "m": 6,
+            "k": 5,
+            "order": 40320
+          },
+          {
+            "m": 7,
+            "k": 2,
+            "order": 40320
+          },
+          {
+            "m": 7,
+            "k": 3,
+            "order": 1152
+          },
+          {
+            "m": 7,
+            "k": 4,
+            "order": 40320
+          },
+          {
+            "m": 7,
+            "k": 5,
+            "order": 1152
+          },
+          {
+            "m": 7,
+            "k": 6,
+            "order": 40320
+          }
+        ]
+      }
+    ]
+  },
+  "invariant_sets": {
+    "degree_range": [
+      4,
+      64
+    ],
+    "moduli": "3 through degree",
+    "reversal_lengths": "1 through degree",
+    "invariant_cases_tested": 6768
+  },
+  "lattice": {
+    "degree_range": [
+      1,
+      64
+    ],
+    "modulus_range": [
+      1,
+      16
+    ],
+    "residue_fibers_tested": 95744
+  },
+  "sieve": {
+    "degree_range": [
+      4,
+      128
+    ],
+    "degree_step": 4,
+    "prime_sets": [
+      [],
+      [
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        5,
+        7
+      ]
+    ],
+    "cases_tested": 126
+  },
+  "permutation_identities": {
+    "degree_range": [
+      5,
+      47
+    ],
+    "commutators": 7842,
+    "shifted_cycles": 930,
+    "residue_masks": [
+      6,
+      9,
+      8,
+      12
+    ]
+  }
+}

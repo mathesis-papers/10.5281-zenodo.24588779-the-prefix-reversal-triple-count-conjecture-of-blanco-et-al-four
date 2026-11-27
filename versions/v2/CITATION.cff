@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "The prefix-reversal triple-count conjecture of Blanco et al.: four coefficients from the method of Lei et al."
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-27"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/prefix-reversal-triple-count?version=2"
+license: "CC-BY-4.0"

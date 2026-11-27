@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The prefix-reversal triple-count conjecture of Blanco et al.: four coefficients from the method of Lei et al.},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Symmetric groups and prefix reversals; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sym}{\operatorname{Sym}}
+\title{The prefix-reversal triple-count conjecture of Blanco et al.: four coefficients from the method of Lei et al.}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conjecture~1 of Blanco et al.\ (arXiv:2511.16959v3, \S4.1, p.~17)
+predicts four leading coefficients for
+the number of generating triples of prefix reversals; extending the
+interior argument of Lei, Zhao, Zhu and Wu, we obtain different
+coefficients in all four classes modulo four.
+They are $3/(4\pi^2)$, $9/(8\pi^2)$, $1/\pi^2$ and $3/(2\pi^2)$,
+with error $O(n\log n)$. Away from a strip of bounded width, generation
+is equivalent to coprimality of the two gaps from the longest reversal
+together with parity and sign conditions. Counting the admissible pairs
+gives the coefficients. We also give a finite sieve bound and proofs
+of the two shift conjectures.
+\end{abstract}
+
+\section{The counting question}
+Let $n\ge4$ be an integer. For $2\le L\le n$, let $r_L$ reverse the first $L$ positions of
+$\{0,\ldots,n-1\}$ and fix the others:
+\[
+ r_L(i)=\begin{cases}L-1-i,&i<L,\\i,&i\ge L.\end{cases}
+\]
+This is the convention in \cite[Eq.~(1)]{BGKMN}, with every position reduced
+by one. Define
+\[
+ f(n)=\#\{(m,k):2\le k<m<n,\ \langle r_n,r_m,r_k\rangle=\Sym_n\}.
+\]
+Blanco et al.\ predict coefficients $1/13,1/9,1/10,1/7$ in the four
+classes $n\equiv0,1,2,3\pmod4$, respectively
+\cite[Conjecture~1, p.~17]{BGKMN}. We obtain different coefficients
+in all four classes.
+
+The source paper records parity and sign obstructions in its introduction
+and constructs invariant unions of residue classes in Section~2.1.
+Lei, Zhao, Zhu and Wu give the parity-dependent triangular obstruction
+and show that generation requires $\gcd(n-m,n-k)=1$
+\cite[Theorem~3.1 and Lemma~3.2]{LZZW}. We include the triangular proof
+and a direct invariant-set proof of the congruence restriction used here.
+Counting the surviving residue pairs gives an upper bound without a
+classification of generating triples.
+
+\section{Generation away from the boundary}\label{sec:interior}
+Write $a=n-m$, $b=n-k$, $s=a+b$ and $t=n-s$.
+We use one-based positions in this section. A reversal $r_L$ has sign
+$(-1)^{\lfloor L/2\rfloor}$. The following criterion makes the interior
+argument of Lei et al.\ \cite[Lemma~3.3]{LZZW} independent of a
+generating triple in a smaller degree.
+
+\begin{theorem}\label{thm:criterion}
+For $2\le k<m<n$ and $t\ge3$, the three reversals generate $\Sym_n$
+if and only if
+\begin{enumerate}
+\item $\gcd(a,b)=1$;
+\item $a,b$ have opposite parity if $n$ is even;
+\item at least one of $n,m,k$ is congruent to $2$ or $3$ modulo $4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The odd-prime obstruction in Lemma~\ref{lem:mod} rules out odd
+common divisors. If $a,b$ are both even then all three lengths are even
+or all are odd. In the first case they preserve the partition into
+adjacent pairs, and in the second they preserve position parity.
+For even $n$, if both gaps are odd then the shorter reversals preserve
+position parity and $r_n$ exchanges the two parity classes; the classes
+again form an invariant partition. The sign requirement follows because
+$\Sym_n$ is not contained in the alternating group $A_n$.
+
+For sufficiency, put $T_d=r_nr_{n-d}$ for $d=a,b$. Its action is
+$x\mapsto x+d$ if $x\le n-d$ and $x\mapsto n+1-x$ otherwise.
+On $S=\{1,\ldots,s\}$ the commutator $T_aT_bT_a^{-1}T_b^{-1}$ acts
+as translation by $2a$ modulo $s$, and it fixes the complement.
+Indeed, substituting the formula for $T_d$ and its inverse gives
+$x+2a$ for $1\le x\le b-a$, $x+a-b$ for $b-a<x\le s$, and $x$
+otherwise. Since $\gcd(a,b)=1$, a power $U$ of this commutator is
+translation by $1$ on $S$ if $s$ is odd, or by $2$ if $s$ is even.
+These translations are cyclic on $S$, or on its two parity classes,
+respectively. In the second case $T_a(1)=a+1$ joins the two classes in
+one orbit, as $a$ is odd. Every position outside $S$ reaches $S$
+by repeated application of $T_a^{-1}$, which subtracts $a$ there.
+Thus $\langle T_a,T_b\rangle$ is transitive.
+
+First suppose $s$ is odd. A block meeting both $S$ and its complement
+is fixed by $U$ and contains $S$. The images $T_a(S),T_b(S)$ each
+intersect $S$, so this block is fixed by $T_a,T_b$ and is the whole set.
+In a proper block system $S$ is therefore a union of blocks. Set
+$h=\min(a,t)$. From the formula for $T_a$,
+$I=S\setminus T_a(S)=\{1,\ldots,h\}$ is a union of blocks, as is
+$U(I)$. Their difference $I\setminus U(I)=\{1\}$ forces singleton
+blocks by transitivity. The group is primitive and $U$ is a cycle
+with at least three fixed points. The Jordan--Marggraff theorem
+(\cite[Corollary~1.3]{Jones}) implies that the group contains $A_n$.
+
+Now suppose $s$ is even. Both gaps are odd and $n$ is odd, so $t$ is
+odd. If $a=1$, $T_1$ is the cyclic shift on all $n$ positions and
+$T_1UT_1^{-1}U^{-1}=(1\ s+1\ 3)$. Any block system invariant under
+the cyclic shift consists of congruence classes modulo a divisor of
+$n$: the block containing $1$ is a coset of a subgroup of the cyclic
+group. In a nontrivial such system the $3$-cycle fixes every block,
+since moving blocks of size at least two moves at least four points.
+But $1$ and $3$ cannot lie in the same class modulo a divisor of odd
+$n$ greater than one. Thus the group is primitive, and the same cycle
+theorem gives $A_n$.
+
+For $a\ge3$, let $P,Q$ be the odd and even positions in $S$.
+If a block $B$ contains $P$, $B'=T_a(B)$ contains $a+1\in Q$ and
+$s+2\notin S$ (the image of $s+2-a\in P$). Hence $U$ fixes $B'$
+and $Q\subseteq B'$. Because $T_a^2(1)=1+2a\in P$, $T_a$ exchanges
+$B,B'$. Likewise $T_b(1)=b+1\in Q$ and $T_b(2)=b+2\in P$
+show that $T_b$ exchanges $B,B'$. Their union is the entire set by
+transitivity; since $n$ is odd they cannot be disjoint equal-sized
+blocks. A block containing $Q$ is carried by $T_b^{-1}$ to a block
+meeting $P$ at $1$ and the complement of $S$ at $n-1$, so that its
+image contains $P$. Thus a proper block cannot meet both $S$ and its
+complement: such a block is fixed by $U$ and must contain $P$ or $Q$.
+Now $S$ is a union of blocks and $I\setminus U(I)=\{1,2\}$, using
+the same $I$ as above and $h\ge3$. The block size divides both $2$
+and odd $n$, proving primitivity.
+
+To produce a single cycle in this case let $V$ be translation by $2$
+on $\{h+1,\ldots,h+s\}$ and the identity elsewhere. It is
+$T_aUT_a^{-1}$ if $a\le t$ and $r_nU^{-1}r_n$ otherwise. The product
+$VU^{-1}$ has two disjoint cycles of lengths $h+2$ and $h$:
+the first follows $1$ to $s+1$, then in steps of two to $s+h$,
+then to $h+2$, and back down in steps of two to $1$; the second
+follows $2$ to $s+2$, then in steps of two to $s+h-1$, then to
+$h+1$, and back down to $2$. Other positions are fixed. Since $h$ is
+odd, its $h$th power is a single $(h+2)$-cycle, fixing at least
+$s-2\ge6$ positions. This again yields $A_n$. In each case an odd
+reversal is present by condition~3, giving $\Sym_n$.
+\end{proof}
+
+\section{The four asymptotic coefficients}\label{sec:density}
+The strips $-1\le t<3$ contain $O(n)$ integer pairs, and no triples
+outside $t\ge-1$ generate by Lemma~\ref{lem:triangle}. Thus we may
+count the criterion pairs in the triangle $0<a<b$, $a+b\le n$,
+with an $O(n)$ error (also allowing the excluded lengths $k<2$).
+Write $q=n\bmod4$. Of the $16$ ordered gap residues modulo $4$,
+let $R_q$ count those meeting the parity and sign restrictions and
+not both even. For $q=0$ the eight opposite-parity pairs lose two
+in which the two shorter reversals are even permutations, and for
+$q=2$ all eight survive. For $q=1$, twelve pairs are not both even;
+three of these are lost because both shorter reversals are even
+permutations. For $q=3$ all twelve survive. Hence
+$(R_0,R_1,R_2,R_3)=(6,9,8,12)$.
+
+The odd-divisor M\"obius sum $\sum_{d\mid a,\, d\mid b,\, 2\nmid d}\mu(d)$
+now imposes $\gcd(a,b)=1$, where $\mu$ is the M\"obius function.
+For fixed odd $d$, dividing both gaps by $d$ permutes their residues
+modulo $4$. In a triangle of side parameter $X=n/d$ and area $X^2/4$,
+each residue pair has $X^2/64+O(X+1)$ lattice points, uniformly in
+the residues: tile the plane by squares of side four anchored at
+that residue pair; only $O(X+1)$ squares meet the boundary.
+Summing over $d\le n$ gives error $O(n\log n)$, since
+$|\mu(d)|\le1$. Completing the absolutely convergent main sum
+costs $O(n)$ and gives the odd-prime product of
+\eqref{eq:limit}. Therefore
+\begin{equation}\label{eq:exact-asymptotic}
+ f(n)=\frac{R_q}{8\pi^2}\,n^2+O(n\log n),\qquad q=n\bmod4.
+\end{equation}
+The four coefficients are $3/(4\pi^2)$, $9/(8\pi^2)$,
+$1/\pi^2$ and $3/(2\pi^2)$, respectively. None is the proposed
+coefficient, as is already seen using $3.14<\pi<22/7$.
+The error estimate does not decide whether $O(n)$ holds with the
+corrected coefficients.
+
+\begin{corollary}\label{cor:shift}
+Both shift conjectures (Conjectures~2 and~3 of \cite[p.~17]{BGKMN}) hold.
+\end{corollary}
+\begin{proof}
+Under the shift by four the gaps are fixed, $t$ grows by four and
+the parity and sign tests are unchanged. The triangle ensures that
+the new $t$ is at least three. Under the shift by two,
+the gap and parity tests are unchanged, $t$ grows to at least three,
+if the original $t\ge1$, and the new largest reversal is odd since the
+new degree is $2$ or $3$ modulo four. This gives the interior cases.
+
+For the shift by two the original even degree has odd $t\ge1$ by
+the parity test. Thus the new $t=2$ or $1$ occurs only in new degree
+$N\equiv3\pmod4$. For $t=2$ the sum $s=N-2$ is odd. The proof of
+primitivity for odd $s$ in Theorem~\ref{thm:criterion} uses only
+$t\ge1$ and applies unchanged. The $(N-2)$-cycle then forces $A_N$
+unless $N-1$ is a prime power \cite[Theorem~1.2(3)]{Jones}. But
+$N-1\equiv2\pmod4$ and $N-1>2$, so it is not a prime power.
+
+For $t=1$ the gaps are both odd, and the old shorter length is
+$a-1\ge2$, so $a\ge3$. Now $S=\{1,\ldots,N-1\}$, with odd and even
+parts $P,Q$ as before. A block containing $P$ is fixed by $T_a$
+since $T_a(s-1)=3\in P$, and it meets $Q$ at $T_a(1)$, hence
+contains $Q$ by $U$-invariance. If a block contains $Q$, its
+$T_a$-image contains $N$ (from $b+1$), $a+2\in P$ (from $2$),
+and $2\in Q$ (from $s$). The image is $U$-invariant and contains
+all positions. The block containing $N$ is $U$-invariant, so it
+is either the whole set or the singleton $\{N\}$. This proves
+primitivity. For $V=r_N U^{-1}r_N$, the product $VU^{-1}$ is the
+$3$-cycle $(1\ N\ 3)$: the cycle on even positions cancels and
+the odd cycle on $1,3,\ldots,N-2$ is shifted to $3,5,\ldots,N$.
+The cycle theorem gives $A_N$. In both boundary cases $r_N$ is
+odd, giving $\Sym_N$.
+\end{proof}
+Lei et al.\ give the shift statements in \cite[Theorems~3.4--3.5]{LZZW}.
+The proofs above use the parity-dependent boundary rather than
+imposing $m+k-1\ge n$ and retain both possible cases near that boundary.
+
+\section{A finite-prime bound for multiples of four}
+\begin{theorem}\label{thm:main}
+Let $\mathcal P$ be any finite set of odd primes, and put
+\[
+ M=4\prod_{p\in\mathcal P}p,
+ \qquad a_{\mathcal P}=\frac3{32}\prod_{p\in\mathcal P}(1-p^{-2}).
+\]
+For every integer $n\ge\max(\{4\}\cup\mathcal P)$ divisible by four,
+\begin{equation}\label{eq:finite}
+ f(n)\le a_{\mathcal P}(n+2M)^2.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:limit}
+ \limsup_{\substack{n\to\infty\\4\mid n}}\frac{f(n)}{n^2}
+ \le\frac3{4\pi^2}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:refutation}
+For $\mathcal P_0=\{3,5,7,11,13,17,19\}$, one has
+\[
+ M_0=19\,399\,380,\qquad
+ a_{\mathcal P_0}=\frac{1\,146\,617\,856}{14\,933\,966\,047}
+ =\frac1{13}-\frac{2\,148\,763}{14\,933\,966\,047}<\frac1{13}.
+\]
+In particular, $f(n)=n^2/13+O(n)$ along $4\mid n$ is false, and hence
+the four-clause Conjecture~1 of \cite{BGKMN} is false.
+\end{corollary}
+
+\section{Necessary conditions for generation}
+
+\begin{lemma}\label{lem:triangle}
+Suppose $2\le k<m<n$ and $\langle r_n,r_m,r_k\rangle=\Sym_n$.
+If $n$ is even, then $m+k\ge n$. If $n$ is odd, then $m+k\ge n-1$.
+\end{lemma}
+\begin{proof}
+Make a simple graph on the $n$ positions by joining the two entries of
+each transposition in $r_n,r_m,r_k$. Its connected components are invariant
+under the generated group, so generation implies that the graph is connected.
+It has at most
+\[
+ E=\lfloor n/2\rfloor+\lfloor m/2\rfloor+\lfloor k/2\rfloor
+\]
+edges. If $n$ is odd and $m+k<n-1$, then $E\le n-2$, a contradiction.
+
+Suppose now that $n$ is even and $m+k<n$. Then $E\le n-1$.
+Connectedness forces the graph to be a tree. Colour its edges by giving
+weight $1$ to transpositions from $r_n$ and weight $0$ to those from the
+two shorter reversals. The edge sets of distinct lengths are disjoint,
+since their endpoints sum to $L-1$ for an edge of length $L$.
+Fix a root and give each vertex the parity of the sum of the edge weights
+on its unique path from the root.
+
+Each shorter reversal preserves these two vertex colours, since it moves
+a vertex along a weight-zero edge or fixes it. Since $n$ is even, $r_n$
+has no fixed point and exchanges the colours at every vertex. Thus every
+element of the generated group either preserves both colour classes or
+interchanges them. The classes have equal size $n/2\ge2$, because $r_n$
+is a bijection between them. A transposition exchanging one vertex from
+each class while fixing another vertex in each class has neither property.
+The group therefore cannot be $\Sym_n$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+If $4\mid n$ and $\langle r_n,r_m,r_k\rangle=\Sym_n$ with
+$2\le k<m<n$, then the ordered residue pair $(m,k)\pmod4$ belongs to
+\begin{equation}\label{eq:six}
+ \{(0,3),(1,2),(2,1),(2,3),(3,0),(3,2)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $m$ and $k$ are both even, all three reversals preserve the partition
+into adjacent pairs $\{0,1\},\{2,3\},\ldots,\{n-2,n-1\}$.
+If they are both odd, $r_m,r_k$ preserve the parity of each position,
+whereas $r_n$ interchanges the two parity classes. In either case a
+nontrivial partition is preserved, so the group is proper. Thus $m,k$
+have opposite parities.
+
+Also $\operatorname{sgn}(r_L)=(-1)^{\lfloor L/2\rfloor}$, because $r_L$
+is the product of $\lfloor L/2\rfloor$ disjoint transpositions.
+As $4\mid n$, $r_n$ is even; at least one of $m,k$ must therefore be
+$2$ or $3$ modulo four. Of the eight ordered opposite-parity pairs
+modulo four, this excludes $(0,1)$ and $(1,0)$, leaving \eqref{eq:six}.
+\end{proof}
+
+\begin{lemma}\label{lem:mod}
+Let $2\le k<m<n$. If $3\le d\le n$ and $m\equiv k\equiv n\pmod d$, then
+$\langle r_n,r_m,r_k\rangle\ne\Sym_n$.
+\end{lemma}
+\begin{proof}
+Consider
+\[
+ S_d=\{i\in\{0,\ldots,n-1\}:i\equiv0\text{ or }n-1\pmod d\}.
+\]
+It is nonempty, because it contains $0$, and proper, since it occupies
+at most two of the $d\ge3$ residues, all represented among the first $d$
+positions. For $L\equiv n\pmod d$, a point moved by $r_L$ has image
+$L-1-i\equiv n-1-i\pmod d$. This reflection interchanges the two indicated
+residues; points outside the prefix are fixed. Hence all three reversals
+preserve $S_d$, excluding generation of the full symmetric group.
+\end{proof}
+
+\section{Counting the surviving pairs}
+
+\begin{lemma}\label{lem:lattice}
+Fix integers $n,M\ge1$ and residues $a,b$ modulo $M$.
+The number of integer pairs satisfying
+\[
+ 0\le k<m<n,\qquad m+k\ge n,\qquad
+ m\equiv a,\ k\equiv b\pmod M
+\]
+is at most $(n+2M)^2/(4M^2)$.
+\end{lemma}
+\begin{proof}
+Let $t$ be the number of nonempty rows indexed by $m$. In such a row,
+$n-m\le k\le m$, so an arithmetic progression of step $M$ contributes
+at most $(2m-n)/M+1$ points. The $t$ row indices are separated by at
+least $M$ and are at most $n$. Their sum is therefore at most
+$tn-Mt(t-1)/2$. Summing the row bounds gives
+\[
+ \#\text{pairs}\le -t^2+(n/M+2)t
+ \le\tfrac14(n/M+2)^2,
+\]
+where the last inequality completes the square. The case $t=0$ also
+satisfies the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every generating pair lies in the triangle of Lemma~\ref{lem:triangle}.
+Modulo four, Lemma~\ref{lem:four} allows six ordered pairs. Modulo each
+$p\in\mathcal P$, Lemma~\ref{lem:mod} excludes exactly the one pair
+$(n,n)\pmod p$ from the $p^2$ possible pairs.
+The moduli $4$ and the distinct odd primes are pairwise coprime.
+Applying the Chinese remainder theorem independently to both coordinates
+gives exactly
+\[
+ R=6\prod_{p\in\mathcal P}(p^2-1)
+\]
+allowed ordered residue pairs modulo $M$. The elementary Chinese remainder
+count follows by choosing, for each coordinate, its residues at the coprime
+moduli; the unique residue modulo their product is obtained by the usual
+Bezout-inverse construction. Thus each list of local choices occurs once.
+
+Apply Lemma~\ref{lem:lattice} to each allowed pair. Dropping the restriction
+$k\ge2$ can only increase the count, and
+\[
+ f(n)\le\frac{R}{4M^2}(n+2M)^2
+ =\frac3{32}\prod_{p\in\mathcal P}(1-p^{-2})(n+2M)^2.
+\]
+This proves \eqref{eq:finite}.
+
+Keep $\mathcal P$ fixed while taking the upper limit in $n$.
+Then \eqref{eq:finite} gives a bound by $a_{\mathcal P}$.
+Next let $\mathcal P$ exhaust the odd primes. The Euler product at $2$
+and $\zeta(2)=\pi^2/6$ \cite[Eqs.~25.2.11 and 25.6.1]{DLMF} give
+\[
+ \prod_{p\text{ odd}}(1-p^{-2})
+ =\frac{\zeta(2)^{-1}}{1-2^{-2}}=\frac8{\pi^2}.
+\]
+Taking the infimum of the finite-prime bounds proves \eqref{eq:limit};
+no prime set depending on $n$ is used.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:refutation}]
+For the seven stated primes, exact multiplication gives
+\[
+ 6\prod_{p\in\mathcal P_0}(p^2-1)=115\,579\,079\,884\,800.
+\]
+Substitution in $R/(4M_0^2)$ gives the displayed rational coefficient
+and its strictly positive difference from $1/13$.
+If the conjectured $O(n)$ formula held, division by $n^2$ would force
+$f(n)/n^2\to1/13$ along multiples of four. The fixed-prime bound forces
+its upper limit to be strictly smaller, a contradiction.
+\end{proof}
+
+\section{The triangular boundary and row counts}
+Lemma~\ref{lem:triangle} proves the even-degree and the narrower odd-degree
+obstructions in \cite[Conjecture~4, p.~17]{BGKMN}, as in
+\cite[Theorem~3.1]{LZZW}. But \cite[Theorem~1(ii)(b), p.~4]{BGKMN}
+already gives counterexamples to the general $m+k<n$ assertion as worded:
+for $n\ge7$ with $n\equiv1\pmod6$, take $(m,k)=(n-3,2)$. In particular,
+$n=7$, $m=4$, $k=2$ satisfy $m+k=n-1$ and generate $\Sym_7$.
+Indeed, write $a=r_4$, $b=r_7$ and compose from right to left. Conjugating
+the transposition $r_2=(0\,1)$ by $1,a,ba,aba,baba,b$ gives the edges
+\[
+ \{0,1\},\ \{2,3\},\ \{3,4\},\ \{0,4\},\ \{2,6\},\ \{5,6\}.
+\]
+These are the adjacent pairs in the order $1,0,4,3,2,6,5$. The corresponding
+transpositions generate the full symmetric group by adjacent swaps.
+
+For $2\le k<n-1$, let $F_k(n)$ be the set of $m$ counted at fixed $k$ in
+\cite[Conjecture~5, p.~17]{BGKMN}. The triangle restricts $m$ to the
+last $k$ lengths below $n$ when $n$ is even, and the last $k+1$ when $n$
+is odd. This gives $|F_k(n)|\le k+1$ for even $k$. For odd $k$, $m$
+must be even: otherwise the two shorter reversals preserve position parity,
+and $r_n$ either preserves or interchanges the two classes. In even degree
+the interval $[n-k,n-1]$ contains $(k-1)/2$ even lengths; in odd degree
+$[n-1-k,n-1]$ contains $(k+1)/2$. Thus $|F_k(n)|\le (k+1)/2$ for odd $k$.
+The maxima are attained for $k=2$ and $k=3$: for $n=7$, Theorems~1(ii)(b)
+and~3(ii) of \cite{BGKMN} give $F_2(7)=\{4,5,6\}$ and $F_3(7)=\{4,6\}$.
+Attainment for $k\ge4$ is not established by these row bounds.
+
+\section{Proof scope and finite checks}
+The declaration
+\path{D5.S0.CayleyGrowth.PrefixReversalTripleCountRefutation.result}
+in the \href{https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S0/CayleyGrowth/PrefixReversalTripleCountRefutation.lean}{pinned Lean source}
+proves the negation of the four-clause asymptotic statement in
+Corollary~\ref{cor:refutation}. Its finite-prime argument uses precisely
+$\mathcal P_0$. The arbitrary-prime-set bound, the exact coefficients,
+and the two shift theorems have written proofs above.
+The declarations \path{even_prefix_reversal_triple_ne_top} and
+\path{odd_prefix_reversal_triple_ne_top} in the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S0/CayleyGrowth/PrefixReversalTripleEvenNonGeneration.lean}{even-degree} and
+\href{https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S0/CayleyGrowth/PrefixReversalTripleOddNonGeneration.lean}{odd-degree}
+Lean sources exclude generation when $m+k<n$ in even degree and
+when $m+k<n-1$ in odd degree, respectively.
+
+The accompanying \texttt{verify.py} uses exact integers and rational numbers.
+It checks the seven-prime constants, all generated subgroups for
+$4\le n\le8$, the residue invariant sets for $4\le n\le64$, and the
+lattice estimate for $1\le n\le64$ and $1\le M\le16$. It also checks
+the local residue counts and the permutation identities used in
+the generation criterion and shift proofs through degree $47$.
+These finite checks illustrate the stated ranges; the all-degree conclusions
+follow from the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{BGKMN}
+S.~A.~Blanco, M.~P.~Golubyatnikov, E.~V.~Konstantinova, N.~V.~Maslova
+and L.~A.~Nikiforov,
+\emph{Generating the symmetric group by three prefix reversals},
+Discrete Mathematics \& Theoretical Computer Science \textbf{28}:1,
+Permutation Patterns 2025, no.~7 (2026).
+\href{https://doi.org/10.46298/dmtcs.16975}{doi:10.46298/dmtcs.16975}.
+\url{https://arxiv.org/abs/2511.16959v3}.
+
+\bibitem{LZZW}
+Y.~Lei, J.~Zhao, Z.~Zhu and Y.~Wu,
+\emph{On the generation of the symmetric group by index relations of three prefix reversals},
+arXiv:2610.30892v1 (2026).
+\url{https://arxiv.org/abs/2610.30892v1}.
+
+\bibitem{Jones}
+G.~A.~Jones, \emph{Primitive permutation groups containing a cycle},
+Bull. Aust. Math. Soc. \textbf{89} (2014), 159--165.
+\url{https://arxiv.org/abs/1209.5169}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+Chapter~25, \emph{Zeta and Related Functions},
+Eqs.~25.2.11 and 25.6.1 (accessed 24 November 2026).
+\url{https://dlmf.nist.gov/25.2.E11};
+\url{https://dlmf.nist.gov/25.6.E1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
