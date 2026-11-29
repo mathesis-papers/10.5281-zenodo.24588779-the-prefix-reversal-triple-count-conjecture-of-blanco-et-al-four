@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "prefix-reversal-triple-count",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/prefix-reversal-triple-count",
-  "site_url": "https://papers.trureturing.org/prefix-reversal-triple-count/",
   "doi": "10.5281/zenodo.24588780",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/prefix-reversal-triple-count",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/prefix-reversal-triple-count/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "prefix-reversal-triple-count"
 }
